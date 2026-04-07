@@ -26,8 +26,13 @@ public class Venta {
     @Column(name = "idusuario", nullable = false)
     private Integer idUsuario;
 
-    @Column(name = "fecha_venta", insertable = false, updatable = false)
+    @Column(name = "fecha_venta", nullable = false, updatable = false)
     private LocalDateTime fechaVenta;
+
+    @PrePersist
+    public void prePersist() {
+        this.fechaVenta = LocalDateTime.now();
+    }
 
     @Column(name = "tipo_comprobante", nullable = false, length = 20)
     private String tipoComprobante;

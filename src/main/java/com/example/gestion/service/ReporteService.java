@@ -85,10 +85,10 @@ public class ReporteService {
 
     public DashboardResponse obtenerDashboard() {
         DashboardResponse d = new DashboardResponse();
-        d.setTotalProductos((long) productoRepository.findAll().size());
-        d.setTotalClientes((long) clienteRepository.findAll().size());
-        d.setTotalProveedores((long) proveedorRepository.findAll().size());
-        d.setTotalVentas((long) ventaRepository.findAll().size());
+        d.setTotalProductos(productoRepository.count());
+        d.setTotalClientes(clienteRepository.count());
+        d.setTotalProveedores(proveedorRepository.count());
+        d.setTotalVentas(ventaRepository.count());
         d.setMontoTotalVentas(ventaRepository.sumarTotalVentas());
         return d;
     }

@@ -26,8 +26,13 @@ public class Compra {
     @Column(name = "idusuario", nullable = false)
     private Integer idUsuario;
 
-    @Column(name = "fecha_compra", insertable = false, updatable = false)
+    @Column(name = "fecha_compra", nullable = false, updatable = false)
     private LocalDateTime fechaCompra;
+
+    @PrePersist
+    public void prePersist() {
+        this.fechaCompra = LocalDateTime.now();
+    }
 
     @Column(name = "subtotal", nullable = false)
     private BigDecimal subtotal;

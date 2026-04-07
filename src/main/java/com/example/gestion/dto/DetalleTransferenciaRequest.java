@@ -5,22 +5,17 @@ import jakarta.validation.constraints.NotNull;
 
 public class DetalleTransferenciaRequest {
 
-    @NotNull
+    @NotNull(message = "La transferencia es obligatoria")
     private Integer idTransferencia;
 
-    @NotNull
+    @NotNull(message = "El producto es obligatorio")
     private Integer idProducto;
 
-    @NotNull
+    @NotNull(message = "La cantidad es obligatoria")
+    @Min(value = 1, message = "La cantidad debe ser mayor a 0")
     private Integer cantidad;
 
-    @Min(1)
-    public Integer getCantidad() {
-        return cantidad;
-    }
-
-    public void setCantidad(Integer cantidad) {
-        this.cantidad = cantidad;
+    public DetalleTransferenciaRequest() {
     }
 
     public Integer getIdTransferencia() {
@@ -37,5 +32,13 @@ public class DetalleTransferenciaRequest {
 
     public void setIdProducto(Integer idProducto) {
         this.idProducto = idProducto;
+    }
+
+    public Integer getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(Integer cantidad) {
+        this.cantidad = cantidad;
     }
 }

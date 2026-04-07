@@ -32,6 +32,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+            .cors(cors -> {})
             .csrf(AbstractHttpConfigurer::disable)
             .httpBasic(AbstractHttpConfigurer::disable)
             .formLogin(AbstractHttpConfigurer::disable)
@@ -40,31 +41,32 @@ public class SecurityConfig {
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-            	    .requestMatchers("/api/auth/**").permitAll()
-            	    .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
+                .requestMatchers(
+                    "/api/auth/**",
+                    "/swagger-ui/**",
+                    "/swagger-ui.html",
+                    "/v3/api-docs/**",
+                    "/api-docs/**"
+                ).permitAll()
 
-            	    // SOLO ADMINISTRADOR
-            	    .requestMatchers("/api/reportes/**").hasRole("ADMINISTRADOR")
-            	    .requestMatchers("/api/usuarios/**").hasRole("ADMINISTRADOR")
+                .requestMatchers("/api/reportes/**").hasRole("ADMINISTRADOR")
+                .requestMatchers("/api/usuarios/**").hasRole("ADMINISTRADOR")
 
-            	    // ADMIN + ALMACENERO
-            	    .requestMatchers("/api/compras/**", "/api/detalle-compras/**")
-            	        .hasAnyRole("ADMINISTRADOR", "ALMACENERO")
+                .requestMatchers("/api/compras/**", "/api/detalle-compras/**")
+                    .hasAnyRole("ADMINISTRADOR", "ALMACENERO")
 
-            	    .requestMatchers("/api/inventario/**", "/api/transferencias/**", "/api/detalle-transferencias/**")
-            	        .hasAnyRole("ADMINISTRADOR", "ALMACENERO")
+                .requestMatchers("/api/inventario/**", "/api/transferencias/**", "/api/detalle-transferencias/**")
+                    .hasAnyRole("ADMINISTRADOR", "ALMACENERO")
 
-            	    // ADMIN + VENDEDOR
-            	    .requestMatchers("/api/ventas/**", "/api/detalle-ventas/**", "/api/clientes/**")
-            	        .hasAnyRole("ADMINISTRADOR", "VENDEDOR")
+                .requestMatchers("/api/ventas/**", "/api/detalle-ventas/**", "/api/clientes/**")
+                    .hasAnyRole("ADMINISTRADOR", "VENDEDOR")
 
-            	    // TODOS autenticados
-            	    .requestMatchers("/api/productos/**", "/api/categorias/**", "/api/marcas/**",
-            	                     "/api/proveedores/**", "/api/sucursales/**")
-            	        .authenticated()
+                .requestMatchers("/api/productos/**", "/api/categorias/**", "/api/marcas/**",
+                                 "/api/proveedores/**", "/api/sucursales/**")
+                    .authenticated()
 
-            	    .anyRequest().authenticated()
-            	)
+                .anyRequest().authenticated()
+            )
             .authenticationProvider(authenticationProvider())
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 

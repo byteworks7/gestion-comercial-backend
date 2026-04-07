@@ -25,8 +25,13 @@ public class Transferencia {
     @Column(name = "idusuario", nullable = false)
     private Integer idUsuario;
 
-    @Column(name = "fecha_transferencia", insertable = false, updatable = false)
+    @Column(name = "fecha_transferencia", nullable = false, updatable = false)
     private LocalDateTime fechaTransferencia;
+
+    @PrePersist
+    public void prePersist() {
+        this.fechaTransferencia = LocalDateTime.now();
+    }
 
     @Column(name = "estado", nullable = false, length = 20)
     private String estado;

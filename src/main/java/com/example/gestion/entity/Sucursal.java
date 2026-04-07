@@ -1,5 +1,7 @@
 package com.example.gestion.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -25,6 +27,14 @@ public class Sucursal {
 
     @Column(name = "estado", nullable = false)
     private Boolean estado;
+
+    @Column(name = "fecha_creacion", nullable = false, updatable = false)
+    private LocalDateTime fechaCreacion;
+
+    @PrePersist
+    public void prePersist() {
+        this.fechaCreacion = LocalDateTime.now();
+    }
 
     public Sucursal() {
     }
@@ -75,5 +85,13 @@ public class Sucursal {
 
     public void setEstado(Boolean estado) {
         this.estado = estado;
+    }
+
+    public LocalDateTime getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+    public void setFechaCreacion(LocalDateTime fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
     }
 }

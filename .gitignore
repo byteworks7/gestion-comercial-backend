@@ -1,9 +1,20 @@
+# Archivos sensibles
+src/main/resources/application.properties
+
+# Maven
 target/
-*.log
 *.class
 *.jar
-*.war
-node_modules/
-.env
+
+# IntelliJ / Eclipse
 .idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# VS Code
 .vscode/
+
+# Logs
+*.log

@@ -1,5 +1,7 @@
 package com.example.gestion.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -22,6 +24,15 @@ public class Inventario {
 
     @Column(name = "stock_reservado", nullable = false)
     private Integer stockReservado;
+
+    @Column(name = "fecha_actualizacion", nullable = false)
+    private LocalDateTime fechaActualizacion;
+
+    @PrePersist
+    @PreUpdate
+    public void actualizarFecha() {
+        this.fechaActualizacion = LocalDateTime.now();
+    }
 
     public Inventario() {
     }
@@ -64,5 +75,13 @@ public class Inventario {
 
     public void setStockReservado(Integer stockReservado) {
         this.stockReservado = stockReservado;
+    }
+
+    public LocalDateTime getFechaActualizacion() {
+        return fechaActualizacion;
+    }
+
+    public void setFechaActualizacion(LocalDateTime fechaActualizacion) {
+        this.fechaActualizacion = fechaActualizacion;
     }
 }
